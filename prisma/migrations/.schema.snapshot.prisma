@@ -1,0 +1,53 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  telegramId String   @unique
+  firstName  String
+  lastName   String?
+  username   String?
+  phone      String?
+  createdAt  DateTime @default(now())
+  orders     Order[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String   @default("")
+  ingredients String   @default("")
+  imageUrl    String
+  oldPrice    Int?     @map("eski_narxi")
+  newPrice    Int      @map("yangi_narxi")
+  category    String   @default("Klassik")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum OrderStatus {
+  KUTILMOQDA
+  YETKAZILDI
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  userId     Int
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items      Json
+  totalPrice Int
+  phone      String?
+  location   String?
+  status     OrderStatus @default(KUTILMOQDA)
+  createdAt  DateTime    @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
