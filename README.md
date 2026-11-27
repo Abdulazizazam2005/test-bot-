@@ -1,5 +1,20 @@
 # 🍕 Pizza Bot — Telegram Mini App + Admin Panel
 
+## ☁️ Vercel (24/7, asosiy rejim)
+| Qism | Manzil |
+|---|---|
+| Mini App | https://test-bot-sigma-three.vercel.app |
+| Admin Panel | https://test-bot-sigma-three.vercel.app/admin/ (yoki botda `/admin`) |
+
+- GitHub'ga `git push` qilinsa — Vercel o'zi qayta deploy qiladi.
+- Maxfiy sozlamalar: Vercel → Project → Settings → Environment Variables.
+- Botni Vercel'ga ulash: `npm run telegram:vercel -- https://test-bot-sigma-three.vercel.app`
+- Botni yana kompyuterga qaytarish: `npm run telegram:local`, so'ng `Enable-ScheduledTask PizzaBot` va `Start-ScheduledTask PizzaBot`
+
+---
+
+## 💻 Kompyuterda ishlatish (localhost)
+
 | Qism | Manzil |
 |---|---|
 | Backend API + Bot + Mini App | http://localhost:3000 |
