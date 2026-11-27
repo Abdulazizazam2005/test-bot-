@@ -37,11 +37,16 @@ function telegramAuth(req, res, next) {
 
   if (initData) {
     const tgUser = verifyInitData(initData);
-    if (!tgUser) return res.status(401).json({ error: "Telegram ma'lumotlari noto'g'ri" });
+    if (!tgUser) {
+      const keys = [...new URLSearchParams(initData).keys()].join(',');
+      console.warn(`⚠️  initData tekshiruvdan o'tmadi (maydonlar: ${keys})`);
+      return res.status(401).json({ error: "Telegram ma'lumotlari noto'g'ri" });
+    }
     req.tgUser = tgUser;
     return next();
   }
 
+  console.warn(`⚠️  initData yo'q: ${req.method} ${req.originalUrl}`);
   if (config.devMode) {
     req.tgUser = { id: 1, first_name: 'Test', last_name: 'Mijoz', username: 'test_user' };
     return next();

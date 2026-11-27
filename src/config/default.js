@@ -4,6 +4,14 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const isVercel = Boolean(process.env.VERCEL);
 
+// Qiymatlardagi ko'rinmas belgilarni (BOM, bo'sh joy, qator oxiri) tozalaymiz
+for (const [key, value] of Object.entries(process.env)) {
+  if (typeof value === 'string') {
+    const clean = value.replace(/^﻿/, '').trim();
+    if (clean !== value) process.env[key] = clean;
+  }
+}
+
 const required = ['DATABASE_URL', 'BOT_TOKEN'];
 for (const key of required) {
   if (!process.env[key]) {
